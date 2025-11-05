@@ -1,0 +1,28 @@
+ansible all --key-file ~/.ssh/ansible/id_ansible -i inventory -m ping
+
+ansible.cfg file
+
+ansible all -m ping
+
+ansible all -m gather_facts -limit 172.0.0.1
+
+ansible all -m --list-hosts
+
+ansible all -m apt -a "name=python3 state=present" --become --ask-become-pass
+
+ansible all -m apt -a "update_cache=true" --become
+
+State	Meaning
+present	Package must be installed (default).
+absent	Package must be removed.
+latest	Package must be upgraded to the newest version.
+fixed	Version lock the package (less common).
+
+
+Goal	Command
+Run everywhere	ansible all …
+Run on one host	ansible <hostname> …
+Run on a group	ansible <group> …
+Run on specific few	ansible all --limit host1,host2 …
+
+
